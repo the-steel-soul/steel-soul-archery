@@ -15,3 +15,7 @@ Not an official Minecraft product. Not approved by or associated with Mojang or 
 ## Google
 
 Public and indexable: do not add a `noindex` tag to the pages.
+
+## More mods block
+
+Keep `<script src="https://the-steel-soul.github.io/kit/more.js" defer></script>` in the head of every page. It shows the other mods before the footer. Texts and links live only in `kit/more.js`, in the main site repository.
