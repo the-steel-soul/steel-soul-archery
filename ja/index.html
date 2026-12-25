@@ -67,7 +67,7 @@ canvas,img.pix{image-rendering:pixelated}
 </style>
 <header id="top"><div class="w">
 <a class="home" href="#inicio"><img src="../a/icone.png" alt="" width="38" height="38"><span>Steel Soul Archery</span></a>
-<span class="br"><svg viewBox="0 0 28 20" shape-rendering="crispEdges" aria-hidden="true"><path fill="#009c3b" d="M0 0h28v20H0z"/><path fill="#ffdf00" d="M13 2h2v1h2v1h2v1h2v1h2v1h2v1h1v4h-1v1h-2v1h-2v1h-2v1h-2v1h-2v1h-2v-1h-2v-1H9v-1H7v-1H5v-1H3v-1H2V8h1V7h2V6h2V5h2V4h2V3h2z"/><path fill="#002776" d="M12 6h4v1h1v1h1v4h-1v1h-1v1h-4v-1h-1v-1h-1V8h1V7h1z"/><path fill="#fff" d="M10 9h3v1h3v1h2v1h-3v-1h-3v-1h-2z"/></svg>ブラジル人が作りました</span>
+<span class="br"><svg viewBox="0 0 28 20" shape-rendering="crispEdges" aria-hidden="true"><path fill="#009c3b" d="M0 0h28v20H0z"/><path fill="#ffdf00" d="M13 2h2v1h2v1h2v1h2v1h2v1h2v1h1v4h-1v1h-2v1h-2v1h-2v1h-2v1h-2v1h-2v-1h-2v-1H9v-1H7v-1H5v-1H3v-1H2V8h1V7h2V6h2V5h2V4h2V3h2z"/><path fill="#002776" d="M12 6h4v1h1v1h1v4h-1v1h-1v1h-4v-1h-1v-1h-1V8h1V7h1z"/><path fill="#fff" d="M10 9h3v1h3v1h2v1h-3v-1h-3v-1h-2z"/></svg>ブラジル人が制作</span>
 <nav id="menu" aria-label="サイトの内容"><a href="#flechas">矢</a><a href="#armas">武器</a><a href="#poderes">能力</a><a href="#aljavas">矢筒</a><a href="#bosses">ボス</a><a href="#baixar">ダウンロード</a></nav>
 <select id="lingua" aria-label="言語"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option><option value="zh">简体中文</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="ja" selected>日本語</option><option value="hi">हिन्दी</option></select>
 </div></header>
@@ -224,10 +224,15 @@ main>section{padding:72px 0}
 #baixar .aviso{margin:14px 0 0;color:var(--soft);max-width:60ch}
 #baixar .lista{margin:26px 0 0;padding-left:20px;color:var(--soft)}
 #doar{background:var(--gold);color:#2b1d00}
-#doar .w{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
-#doar h2{font-size:clamp(34px,4vw,52px)}#doar p{max-width:52ch}
-#doar .b{background:#2b1d00;border-color:#2b1d00;color:#fff}
-main>#doar{padding:44px 0}
+#doar .w>div:first-child{display:grid;gap:14px}
+#doar h2{font-size:clamp(34px,4.4vw,56px);text-wrap:balance}#doar p{max-width:62ch;font-size:18px}
+#doar .ac{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+#doar .b{background:#2b1d00;border-color:#2b1d00;color:#fff;text-align:center;line-height:1.25;padding-block:8px}
+#doar .b.li{background:none;color:#2b1d00;border-width:2px}#doar a.b:hover{background:#4a3300;color:#fff}
+#doar .b.em{background:none;color:#2b1d00;border:2px dashed #7a5a12;cursor:default}
+#doar :focus-visible{outline-color:#2b1d00}
+main>#doar{padding:56px 0}
+@media(max-width:560px){#doar .b{width:100%}}
 footer{background:var(--deep);border-top:1px solid var(--line);padding:34px 0 44px;color:var(--soft);font-size:15px}
 footer .w{display:grid;gap:12px}
 footer .br{color:var(--ink);font-size:18px}
@@ -254,11 +259,11 @@ footer .br{color:var(--ink);font-size:18px}
 <ul class="lista"><li>キーはすべて変更できる。</li><li>設定で有効にしないかぎり、能力や爆発でブロックは壊れない。</li><li>ゲーム内の手引書がすべてを説明する。英語、ブラジルポルトガル語、スペイン語に対応。</li></ul>
 </div></div>
 </div></section>
-<section id="doar"><div class="w"><div><h2>このModを気に入りましたか？</h2><p>無料です。次のバージョンを応援したい方は、Patreonで支援をお願いします。</p></div><a class="b big" href="https://www.patreon.com/the_steel_soul" rel="noopener">作者を応援する</a></div></section>
+<section id="doar"><div class="w"><div><h2>コミュニティと歩む個人制作</h2><p>The Steel Soulは、スタジオや会社に頼らず個人でMinecraftのModを作っています。支えはコミュニティのみなさんです。応援が大きな力になります。</p></div><div class="ac"><a class="b big" href="https://www.patreon.com/the_steel_soul" rel="noopener">Patreonで応援する</a><span class="b big em">Discord:近日公開</span><a class="b big li" href="https://the-steel-soul.github.io/">The Steel Soulの全Mod</a></div></div></section>
 </main>
 <footer><div class="w">
-<span class="br"><svg viewBox="0 0 28 20" shape-rendering="crispEdges" aria-hidden="true"><path fill="#009c3b" d="M0 0h28v20H0z"/><path fill="#ffdf00" d="M13 2h2v1h2v1h2v1h2v1h2v1h2v1h1v4h-1v1h-2v1h-2v1h-2v1h-2v1h-2v1h-2v-1h-2v-1H9v-1H7v-1H5v-1H3v-1H2V8h1V7h2V6h2V5h2V4h2V3h2z"/><path fill="#002776" d="M12 6h4v1h1v1h1v4h-1v1h-1v1h-4v-1h-1v-1h-1V8h1V7h1z"/><path fill="#fff" d="M10 9h3v1h3v1h2v1h-3v-1h-3v-1h-2z"/></svg>ブラジル人が作りました</span>
-<p>Steel Soul Archery, The Steel Soul · <a href="https://www.patreon.com/the_steel_soul" rel="noopener">Patreon</a> · <a href="https://www.curseforge.com/minecraft/mc-mods/steel-soul-archery" rel="noopener">CurseForge</a> · <a href="https://the-steel-soul.github.io/mega-shields/">Mega Shields</a></p>
+<span class="br"><svg viewBox="0 0 28 20" shape-rendering="crispEdges" aria-hidden="true"><path fill="#009c3b" d="M0 0h28v20H0z"/><path fill="#ffdf00" d="M13 2h2v1h2v1h2v1h2v1h2v1h2v1h1v4h-1v1h-2v1h-2v1h-2v1h-2v1h-2v1h-2v-1h-2v-1H9v-1H7v-1H5v-1H3v-1H2V8h1V7h2V6h2V5h2V4h2V3h2z"/><path fill="#002776" d="M12 6h4v1h1v1h1v4h-1v1h-1v1h-4v-1h-1v-1h-1V8h1V7h1z"/><path fill="#fff" d="M10 9h3v1h3v1h2v1h-3v-1h-3v-1h-2z"/></svg>ブラジル人が制作</span>
+<p>Steel Soul Archery · <a href="https://the-steel-soul.github.io/">The Steel Soul</a> · <a href="https://www.patreon.com/the_steel_soul" rel="noopener">Patreon</a> · <a href="https://www.curseforge.com/minecraft/mc-mods/steel-soul-archery" rel="noopener">CurseForge</a> · <a href="https://the-steel-soul.github.io/mega-shields/">Mega Shields</a></p>
 <p>Minecraft公式製品ではありません。MojangおよびMicrosoftの承認を受けておらず、両社とは関係ありません。</p>
 </div></footer>
 <script src="../a/three.min.js"></script>
