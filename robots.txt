@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://the-steel-soul.github.io/steel-soul-archery/sitemap.xml
