@@ -87,6 +87,7 @@ h1{font-size:clamp(30px,2.9vw,40px);margin-bottom:14px}
 <button class="b" id="tohit">命中へ移動</button>
 <div class="rate" role="group" aria-label="速度"><button class="b" data-rate="0.25">0,25x</button><button class="b" data-rate="0.5">0,5x</button><button class="b" data-rate="1" aria-pressed="true">1x</button></div>
 <button class="b" id="loop" aria-pressed="true">くり返す</button>
+<button class="b" id="som" aria-pressed="false">音を聴く</button>
 </div>
 </div>
 </section>
@@ -122,6 +123,7 @@ h1{font-size:32px;margin-bottom:10px}
 </style>
 <nav id="list" aria-label="アニメーション一覧"></nav>
 </div>
+<script src="../a/som/som.js"></script>
 <script src="../a/three.min.js"></script>
 <script>
 // id: [nome, o que faz, aviso, dano, tiques do acerto]
@@ -151,7 +153,7 @@ general:[
   wall:["鍾乳石の壁","かがんで、彼の左から右へ剣で地面をなぞる。刃の後ろから壁がせり上がる。","1 s","上にいる相手に5",[[21,33]]],
   spines:["鍾乳石","石の列があなたに向かって走る。第2段階では扇状に3列。","1.2 s","10",[[26,38]]],
   barrage:["弾幕","第2段階。3秒間撃ち続ける。その後3.5秒間クロスボウから煙が出る。","1.5 s","立ち止まると56、防具なし",[[30,90]]]},
- {phase:["段階の変化","体力50%で、襲撃の始まりの音とともに角笛を吹く。ピリジャーが2体、半分の確率でラヴェジャーもやって来る。"],death:["死","よろめき、ひざをつき、倒れる。"]}]};
+ {phase:["段階の変化","体力50%で角笛を吹く。ピリジャーが2体、半分の確率でラヴェジャーもやって来る。"],death:["死","よろめき、ひざをつき、倒れる。"]}]};
 const WAY={walk:[0,1],walk_low:[0,1],back_low:[0,-1],strafe_left_low:[1,0],strafe_right_low:[-1,0],walk_ease:[0,1],run:[0,1],back:[0,-1],strafe_left:[1,0],strafe_right:[-1,0]}; // para onde ele anda
 let DATA;
 const $=i=>document.getElementById(i), RAD=Math.PI/180;
@@ -474,6 +476,12 @@ $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 $('tohit').onclick=()=>{setPlay(false);const h=hits().map(x=>Array.isArray(x)?x[0]:x);state.t=h.find(x=>x>state.t+.001)??h[0];show()};
 $('time').oninput=e=>{setPlay(false);state.t=Math.round(+e.target.value);show()};
 $('time').onkeydown=e=>{const d={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[e.key];if(d){e.preventDefault();e.stopPropagation();step(d)}};
+// ---- som: cada golpe toca o que toca no jogo, no tique certo
+SOM.tx={ouvir:"音を聴く",ligado:"音オン"};const ouve={on:false,p:SOM.ponteiro(),T:null,m:null};
+$('som').onclick=async()=>{SOM.acorda();ouve.on=!ouve.on;$('som').textContent=ouve.on?SOM.tx.ligado:SOM.tx.ouvir;$('som').setAttribute('aria-pressed',ouve.on);if(!ouve.on)return SOM.cala();
+  try{ouve.T=(await SOM.trilhas()).bosses;ouve.m=await SOM.pronto(Object.values(ouve.T).flatMap(b=>Object.values(b).flat()).map(x=>x[1]))}catch(e){ouve.on=false;$('som').setAttribute('aria-pressed',false);$('som').textContent=SOM.tx.ouvir;return}
+  if(ouve.on&&bosses[state.boss]&&!bosses[state.boss].anims[clip()].loop){state.t=0;setPlay(true)}ouve.p.zera(state.t-.01)};
+function soa(){if(!ouve.on||!ouve.m)return;if(!state.playing)return ouve.p.zera(state.t);ouve.p.anda(state.boss+clip(),ouve.T[state.boss][clip()]||[],state.t,ouve.m)}
 $('loop').onclick=()=>{state.loop=!state.loop;$('loop').setAttribute('aria-pressed',state.loop)};
 document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>{state.rate=+b.dataset.rate;document.querySelectorAll('[data-rate]').forEach(o=>o.setAttribute('aria-pressed',o===b))});
 const keep=()=>{try{history.replaceState(null,'','#'+state.boss+'-'+state.id)}catch(e){}};
@@ -497,6 +505,7 @@ function frame(now){
     if(bosses[state.boss].anims[clip()].loop&&state.t>=n&&state.loop)state.t=0;
     show();const h=heading(state.t),w=AR()?[Math.sin(h),Math.cos(h)]:WAY[state.id],v=DATA[state.boss].speed[clip()];if(w){walked[0]=(walked[0]-w[0]*v*go/16)%64;walked[1]=(walked[1]-w[1]*v*go/16)%64;floor.material.uniforms.off.value.set(...walked)}
   }
+  soa();
   if(cam.spin){cam.yaw+=dt*24;cam.toYaw=cam.yaw;dirty=true}
   const y=cam.toYaw-cam.yaw,p=cam.toPitch-cam.pitch;
   if(Math.abs(y)+Math.abs(p)>.05){const k=1-Math.exp(-dt*9);cam.yaw+=y*k;cam.pitch+=p*k;dirty=true}
