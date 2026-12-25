@@ -11,3 +11,7 @@ This repository holds only the website files. The source code of the mod is not 
 Made by a Brazilian, The Steel Soul. All rights reserved. Uses [three.js](https://threejs.org) (MIT).
 
 Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
+
+## Google
+
+Public and indexable: do not add a `noindex` tag to the pages.
